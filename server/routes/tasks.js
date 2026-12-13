@@ -13,9 +13,29 @@ const auth = (req, res, next) => {
   }
 };
 
+const adminAuth = (req, res, next) => {
+  auth(req, res, () => {
+    if (req.user.role !== 'admin') return res.status(403).json({ error: 'Admin only' });
+    next();
+  });
+};
+
 router.get('/', auth, async (req, res) => {
   const tasks = await Task.find({ user: req.user.id }).sort({ _id: -1 });
   res.json(tasks);
+});
+
+// Admin: get all tasks with intern info
+router.get('/all', adminAuth, async (req, res) => {
+  const User = require('../models/User');
+  const tasks = await Task.find().populate('user', 'internId').sort({ _id: -1 });
+  res.json(tasks);
+});
+
+// Admin: update task status
+router.patch('/:id/status', adminAuth, async (req, res) => {
+  const task = await Task.findByIdAndUpdate(req.params.id, { status: req.body.status }, { new: true });
+  res.json(task);
 });
 
 router.post('/', auth, async (req, res) => {

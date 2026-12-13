@@ -33,7 +33,7 @@ export default function AICoach() {
       const { data } = await api.post('/ai/coach', { message: userMsg, history });
       setMessages(prev => [...prev, { role: 'assistant', content: data.reply }]);
     } catch {
-      setMessages(prev => [...prev, { role: 'assistant', content: '⚠️ Could not reach AI. Check your OpenAI API key in server/.env' }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: '⚠️ AI Coach is currently unavailable. Please try again later.' }]);
     }
     setLoading(false);
   };

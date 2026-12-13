@@ -20,7 +20,8 @@ export default function Login() {
       } else {
         localStorage.setItem('token', data.token);
         localStorage.setItem('internId', data.internId);
-        navigate('/dashboard');
+        localStorage.setItem('role', data.role);
+        navigate(data.role === 'admin' ? '/admin' : '/dashboard');
       }
     } catch (err) {
       setError(err.response?.data?.error || 'Something went wrong');

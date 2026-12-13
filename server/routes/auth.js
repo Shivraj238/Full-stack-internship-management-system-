@@ -20,8 +20,8 @@ router.post('/login', async (req, res) => {
     const user = await User.findOne({ internId });
     if (!user || !(await bcrypt.compare(password, user.password)))
       return res.status(401).json({ error: 'Invalid credentials' });
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
-    res.json({ token, internId: user.internId });
+    const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
+    res.json({ token, internId: user.internId, role: user.role });
   } catch (err) {
     res.status(500).json({ error: 'Server error' });
   }

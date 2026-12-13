@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar';
 import api from '../api/axios';
 
 export default function SubmitTask() {
-  const [form, setForm] = useState({ title: '', link: '', category: 'Frontend' });
+  const [form, setForm] = useState({ title: '', description: '', link: '', category: 'Frontend' });
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -28,6 +28,8 @@ export default function SubmitTask() {
             </select>
             <label>Project Title</label>
             <input type="text" placeholder="Project Name" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} required />
+            <label>Task Description</label>
+            <textarea placeholder="Describe what you built and your approach..." value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} rows={3} style={{ marginBottom: '4px' }} />
             <label>GitHub/Repo Link</label>
             <input type="url" placeholder="https://..." value={form.link} onChange={e => setForm({ ...form, link: e.target.value })} required style={{ marginBottom: '20px' }} />
             <button type="submit" className="btn-glow" style={{ width: '100%' }}>Submit To Cloud</button>
